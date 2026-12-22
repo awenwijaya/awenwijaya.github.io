@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awen Hariwijaya portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for a front-end app developer working on web and mobile. Visitors scroll through seven projects, five Flutter mobile apps and two Next.js websites, each shown in device frames with screenshots that open full size. Clean, product-page look with large type, alternating light and black tiles, scroll-triggered fade-in transitions, and a contact section. Also a resume site, developer showcase or CV page.">
+<meta name="claude:search" content="A personal portfolio website for a front-end app developer working on web and mobile. Visitors scroll through seven projects, five Flutter mobile apps and two Next.js websites, each shown in device frames with screenshots that open full size. Clean, product-page look with large type, alternating light and black tiles, scroll-triggered fade-in transitions, a work experience section with roles and key achievements, and a contact section. Also a resume site, developer showcase or CV page.">
 <meta name="description" content="Awen Hariwijaya, front-end app developer for web and mobile. Flutter and Next.js projects for Android, iOS and the web.">
 <script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,6 +110,25 @@ h2{font-size:clamp(40px,5.6vw,64px);line-height:1.05;font-weight:600;letter-spac
 .plat{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .plat span{padding:10px 18px;border-radius:980px;background:var(--alt);font-size:17px;font-weight:500}
 
+/* experience */
+.jobs{display:grid;gap:16px;max-width:1080px;margin-inline:auto}
+.job{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px)}
+.job .when{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.job h3{margin-top:6px}
+.job .org{font-size:19px;font-weight:600;line-height:1.3;margin-top:12px}
+.job .org span{display:block;font-size:15px;font-weight:400;color:var(--mute)}
+.job .plat{margin-top:20px;gap:8px}
+.job .plat span{padding:6px 14px;font-size:14px}
+.job .hl{margin-top:32px;padding-top:24px;border-top:1px solid var(--line)}
+.job .hl b{display:block;font-size:clamp(44px,5vw,64px);line-height:1;font-weight:600;letter-spacing:-.02em;color:var(--link)}
+.job .hl span{display:block;margin-top:8px;font-size:15px;color:var(--mute);max-width:26em}
+.job h4{margin:0;font-size:17px;font-weight:600}
+.job ul{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px;font-size:16px;line-height:1.45;color:var(--mute)}
+.job ul li::marker{color:var(--link)}
+.job ul+h4{margin-top:28px}
+@media(min-width:861px){.job>:first-child{position:sticky;top:76px;align-self:start}}
+@media(max-width:860px){.job{grid-template-columns:minmax(0,1fr)}}
+
 /* project tiles */
 .proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
 .proj.flip .txt{order:2}
@@ -171,7 +190,7 @@ dialog::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(8px)}
 
 /* scroll transitions, after apple.com/id/iphone-duo: staggered fade-in (0.9s opacity, 30px rise over 0.7s, 0.15s apart),
    a scroll-linked opening section and browser frames that scale up into place */
-html.anim :is(.hero .wrap>*,.stage,.head>*,.about>*,.bento>.card,.proj>.txt>*,.duo .txt>*,.phones>.ph,.web>.br,.webhead>div,.cards>.card,.contact .memo){opacity:0;translate:0 30px}
+html.anim :is(.hero .wrap>*,.stage,.head>*,.about>*,.bento>.card,.jobs>.card,.proj>.txt>*,.duo .txt>*,.phones>.ph,.web>.br,.webhead>div,.cards>.card,.contact .memo){opacity:0;translate:0 30px}
 html.anim .in{opacity:1!important;translate:none!important;transition:opacity .9s cubic-bezier(.33,1,.68,1) var(--d,0s),translate .7s cubic-bezier(.33,1,.68,1) var(--d,0s)}
 html.anim .stage.in{transition-duration:1.4s,1.2s}
 html.anim .web>.br:first-child{scale:calc(.86 + var(--q,1)*.14);transform-origin:center top}
@@ -193,6 +212,7 @@ dialog[open]::backdrop{animation:fade .35s ease}
     <a class="me" href="#top">Awen Hariwijaya</a>
     <div class="links">
       <a href="#about">About</a>
+      <a href="#experience">Experience</a>
       <a href="#toolkit">Toolkit</a>
       <a href="#mobile">Mobile</a>
       <a href="#web">Web</a>
@@ -232,6 +252,73 @@ dialog[open]::backdrop{animation:fade .35s ease}
         <a href="https://linkedin.com/in/awenwijaya" target="_blank" rel="noopener">linkedin.com/in/awenwijaya</a>
         <span>(+62) 812 27000362</span>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="tile" id="experience">
+  <div class="wrap">
+    <div class="head">
+      <h2>Experience</h2>
+      <p>Building Flutter apps for Android and iOS since 2021.</p>
+    </div>
+    <div class="jobs">
+      <article class="card job">
+        <div>
+          <p class="when">Oct 2022 – Jun 2026 · 3 yrs 9 mos</p>
+          <h3>Mobile Application Developer</h3>
+          <p class="org">JangkarTech<span>PT Jangkar Teknologi Indonesia</span></p>
+          <div class="plat"><span>Contract</span><span>Remote</span><span>Badung Regency, Bali</span></div>
+          <p class="hl"><b>400+</b><span>users across the organization on an app that replaced paper-based business processes.</span></p>
+        </div>
+        <div>
+          <h4>Role and responsibilities</h4>
+          <ul>
+            <li>Architected and developed the full mobile app from the ground up using Flutter &amp; Dart with Clean Architecture or BLoC Architecture.</li>
+            <li>Designed intuitive UI/UX workflows that made complex flows simple for non-technical users.</li>
+            <li>Integrated REST APIs to sync in real time.</li>
+            <li>Managed end-to-end release cycles, from build and testing to deployment and post-launch support for iOS and Android.</li>
+            <li>Delivered ongoing feature enhancements and bug fixes based on user feedback.</li>
+          </ul>
+          <h4>Key achievements</h4>
+          <ul>
+            <li>Digitized and streamlined core business operations, replacing manual paper-based processes for expense requests, reimbursements, approvals, leave management and attendance tracking that were actively used by 400+ users across the organization, with consistently positive feedback from management and the ops team.</li>
+            <li>Reduced user-reported issues through proactive troubleshooting and iterative improvements post-launch.</li>
+            <li>Consistently met and exceeded delivery expectations across multiple feature releases over 3+ years.</li>
+          </ul>
+          <dl class="spec">
+            <dt>Built with</dt><dd>Flutter · Dart · Clean Architecture · BLoC · REST APIs</dd>
+            <dt>Platforms</dt><dd>Android · iOS</dd>
+          </dl>
+        </div>
+      </article>
+      <article class="card job">
+        <div>
+          <p class="when">May 2021 – Jul 2021 · 3 mos</p>
+          <h3>Mobile Application Developer</h3>
+          <p class="org">PT Dimata Sora Jayate</p>
+          <div class="plat"><span>Internship</span><span>Hybrid</span></div>
+          <p class="hl"><b>3 mos</b><span>to build and ship a Ticketing and Logbook Management System for Android.</span></p>
+        </div>
+        <div>
+          <h4>Role and responsibilities</h4>
+          <ul>
+            <li>Developed a user-friendly Flutter-based Logbook and Ticketing Management System for Android.</li>
+            <li>Collaborated with the teams to define and design the features added to the application.</li>
+            <li>Collaborated with the UI/UX team to implement an appealing and intuitive user interface.</li>
+            <li>Tested the whole application with the Quality Assurance (QA) team to keep bugs to a minimum.</li>
+          </ul>
+          <h4>Key achievements</h4>
+          <ul>
+            <li>Successfully developed a Ticketing and Logbook Management System for Android within a 3-month timeframe.</li>
+            <li>Delivered a product that not only met but exceeded management's expectations.</li>
+          </ul>
+          <dl class="spec">
+            <dt>Built with</dt><dd>Flutter</dd>
+            <dt>Platform</dt><dd>Android</dd>
+          </dl>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -463,7 +550,7 @@ dialog[open]::backdrop{animation:fade .35s ease}
 <footer>
   <div class="wrap">
     <span>Copyright © 2026 Awen Hariwijaya. All rights reserved.</span>
-    <span><a href="#about">About</a> · <a href="#mobile">Mobile</a> · <a href="#web">Web</a> · <a href="#contact">Contact</a></span>
+    <span><a href="#about">About</a> · <a href="#experience">Experience</a> · <a href="#mobile">Mobile</a> · <a href="#web">Web</a> · <a href="#contact">Contact</a></span>
   </div>
 </footer>
 
@@ -502,7 +589,7 @@ dialog[open]::backdrop{animation:fade .35s ease}
   });
   // scroll transitions
   if (document.documentElement.classList.contains('anim')) {
-    const sel = '.hero .wrap>*,.stage,.head>*,.about>*,.bento>.card,.proj>.txt>*,.duo .txt>*,.phones>.ph,.web>.br,.webhead>div,.cards>.card,.contact .memo';
+    const sel = '.hero .wrap>*,.stage,.head>*,.about>*,.bento>.card,.jobs>.card,.proj>.txt>*,.duo .txt>*,.phones>.ph,.web>.br,.webhead>div,.cards>.card,.contact .memo';
     const items = [...document.querySelectorAll(sel)];
     const groups = new Map();
     items.forEach(el => {
