@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awen Hariwijaya portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a front-end app developer working on web and mobile. Visitors scroll through seven projects, five Flutter mobile apps and two Next.js websites, each shown in device frames with screenshots that open full size. Clean, product-page look with large type, alternating light and black tiles, scroll-triggered fade-in transitions, and a contact section. Also a resume site, developer showcase or CV page.">
+<meta name="description" content="Awen Hariwijaya, front-end app developer for web and mobile. Flutter and Next.js projects for Android, iOS and the web.">
+<script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#000);
+--alt:light-dark(#f5f5f7,#161617);
+--ink:light-dark(#1d1d1f,#f5f5f7);
+--mute:light-dark(#6e6e73,#86868b);
+--line:light-dark(#d2d2d7,#424245);
+--link:light-dark(#0066cc,#2997ff);
+--btn:#0071e3;
+--nav:light-dark(rgba(251,251,253,.8),rgba(22,22,23,.8));
+--glass:light-dark(rgba(255,255,255,.72),rgba(40,40,42,.72));
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:52px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--font);letter-spacing:-.022em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid #0071e3;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(22px,env(safe-area-inset-left,0px))}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;height:52px;background:var(--nav);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.08))}
+nav .wrap{display:flex;align-items:center;gap:20px;height:100%}
+nav .me{font-size:20px;font-weight:600;color:var(--ink);margin-right:auto;white-space:nowrap;letter-spacing:-.02em}
+nav .me:hover{text-decoration:none}
+nav .links{display:flex;gap:22px;font-size:13px}
+nav .links a{color:var(--ink);opacity:.85}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:980px;background:var(--btn);color:#fff;font-size:17px;font-weight:400}
+.pill:hover{background:#0077ed;text-decoration:none}
+.pill.sm{min-height:28px;padding:0 13px;font-size:12px}
+.pill.ghost{background:transparent;color:var(--link);box-shadow:inset 0 0 0 1px var(--link)}
+.pill.ghost:hover{background:var(--link);color:#fff}
+.more::after{content:" ›";font-size:1.15em}
+@media(max-width:640px){nav .links{display:none}}
+
+/* hero */
+.hero{background:var(--alt);text-align:center;padding-top:clamp(48px,7vw,88px);overflow:hidden;position:relative}
+.hero h1{font-size:clamp(44px,8vw,96px);line-height:1.05;font-weight:600;letter-spacing:-.015em}
+.hero .sub{font-size:clamp(21px,2.6vw,28px);line-height:1.2;margin-top:10px;font-weight:400}
+.cta{display:flex;gap:24px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:24px;font-size:17px}
+.stage{position:relative;height:clamp(340px,52vw,560px);margin-top:clamp(28px,4vw,48px);max-width:900px;margin-inline:auto}
+.stage::before{content:"";position:absolute;left:50%;bottom:-20%;width:90%;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(closest-side,light-dark(rgba(255,204,51,.35),rgba(255,204,51,.14)),transparent);pointer-events:none}
+.stage .ph{position:absolute;bottom:-14%;width:clamp(118px,21vw,220px)}
+.hero{--p:0}
+.hero>.wrap{opacity:calc(1 - var(--p)*1.6);translate:0 calc(var(--p)*90px)}
+.stage .p1{left:50%;transform:translateX(calc(-170% - var(--p)*55%)) rotate(calc(-9deg - var(--p)*7deg));transform-origin:bottom center}
+.stage .p2{left:50%;transform:translateX(-50%) translateY(calc(var(--p)*-14%));bottom:4%}
+.stage .p3{left:50%;transform:translateX(calc(70% + var(--p)*55%)) rotate(calc(9deg + var(--p)*7deg));transform-origin:bottom center}
+.stage .memo{position:absolute;left:50%;bottom:0;width:clamp(200px,34vw,340px);transform:translateX(-50%);filter:drop-shadow(0 20px 30px rgba(0,0,0,.18))}
+
+/* device frames */
+.ph{border-radius:clamp(18px,2.4vw,34px);padding:clamp(4px,.5vw,7px);background:#1d1d1f;box-shadow:0 0 0 1px #3a3a3c,0 24px 48px -12px rgba(0,0,0,.28)}
+.ph img{border-radius:clamp(14px,2vw,28px);width:100%;height:auto;background:#fff}
+button.shot{all:unset;cursor:zoom-in;display:block;border-radius:inherit}
+button.shot:focus-visible{outline:3px solid #0071e3;outline-offset:4px}
+.br{border-radius:12px;overflow:hidden;background:light-dark(#fff,#2c2c2e);box-shadow:0 0 0 1px light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1)),0 24px 48px -16px rgba(0,0,0,.3)}
+.br .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:light-dark(#ececee,#3a3a3c)}
+.br .bar i{width:10px;height:10px;border-radius:50%;background:light-dark(#c7c7cc,#636366)}
+.br .bar span{margin-inline:auto;font-size:12px;color:var(--mute);padding:2px 14px;border-radius:6px;background:light-dark(#fff,#2c2c2e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
+.br img{width:100%;height:auto}
+
+/* sections */
+.tile{padding-block:clamp(56px,8vw,110px);background:var(--alt)}
+.tile.dk{background:#000;color:#f5f5f7;--mute:#a1a1a6;--link:#2997ff;--line:#424245}
+.tile.wh{background:var(--bg)}
+.gap{display:grid;gap:12px;padding-bottom:12px;background:var(--bg)}
+.head{text-align:center;max-width:820px;margin:0 auto clamp(36px,5vw,64px)}
+h2{font-size:clamp(40px,5.6vw,64px);line-height:1.05;font-weight:600;letter-spacing:-.01em}
+.intro .head{margin-bottom:0}
+.head p{font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:var(--mute);margin-top:12px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about img{width:min(100%,320px);margin-inline:auto}
+.big{font-size:clamp(24px,3.2vw,40px);line-height:1.18;font-weight:600;letter-spacing:-.01em}
+.big span{color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font-size:17px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr);text-align:center}.about img{width:200px}.facts{justify-content:center}}
+
+/* toolkit bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);border-radius:28px;padding:clamp(24px,3vw,40px)}
+.card h3{font-size:clamp(24px,2.6vw,32px);line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.card .k{font-size:17px;color:var(--mute);margin-top:6px}
+.c1{grid-column:span 4;grid-row:span 2}.c2,.c3{grid-column:span 2}
+@media(max-width:900px){.c1,.c2,.c3{grid-column:1/-1}}
+.bars{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:16px}
+.bars li{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.6em;align-items:center;gap:14px;font-size:16px}
+.bars .t{height:12px;border-radius:6px;background:light-dark(#e8e8ed,#2c2c2e);overflow:hidden}
+.bars .t b{display:block;height:100%;border-radius:6px;background:var(--btn)}
+.bars .n{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bars li{grid-template-columns:minmax(0,1fr) 2.6em}.bars .t{grid-column:1/-1;grid-row:2}}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.steps li{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:600}
+.steps li i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--btn);color:#fff;font-style:normal;font-size:15px}
+.plat{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.plat span{padding:10px 18px;border-radius:980px;background:var(--alt);font-size:17px;font-weight:500}
+
+/* project tiles */
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
+.proj.flip .txt{order:2}
+.txt .ic{width:64px;height:64px;border-radius:15px;margin-bottom:20px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.txt .eb{font-size:clamp(17px,1.6vw,21px);font-weight:600;color:var(--acc)}
+.tile.dk .txt .eb{color:var(--acc-dk,var(--acc))}
+.txt h3{font-size:clamp(40px,5vw,64px);line-height:1.05;font-weight:600;letter-spacing:-.01em;margin-top:4px}
+.txt p{font-size:clamp(17px,1.5vw,19px);margin-top:18px;color:var(--mute)}
+.txt p b{color:var(--ink);font-weight:600}
+.tile.dk .txt p b{color:#f5f5f7}
+.spec{margin-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 20px;font-size:15px}
+.spec dt,.spec dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--mute)}
+.spec dd{font-weight:500}
+.go{display:inline-block;margin-top:22px;font-size:17px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);align-items:end;max-width:640px;margin-inline:auto;width:100%}
+.phones .ph:nth-child(2){transform:translateY(-6%)}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}.proj.flip .txt{order:0}}
+
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duo .tile{text-align:center;padding-inline:clamp(20px,3vw,48px)}
+.duo .txt h3{font-size:clamp(36px,4vw,48px)}
+.duo .txt .ic{margin-inline:auto}
+.duo .phones{margin-top:40px}
+.duo .spec{text-align:left;max-width:440px;margin-inline:auto}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+
+.web{display:grid;gap:clamp(12px,2vw,24px);grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(36px,5vw,56px)}
+.web>:first-child{grid-column:1/-1;max-width:980px;margin-inline:auto;width:100%}
+.webhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+@media(max-width:760px){.webhead{grid-template-columns:minmax(0,1fr)}.web{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:980px;margin:0 auto}
+.cards .card{background:var(--alt);text-align:left;display:flex;flex-direction:column;gap:6px}
+.cards .lbl{font-size:15px;color:var(--mute)}
+.cards .val{font-size:clamp(16px,1.5vw,19px);font-weight:600;overflow-wrap:anywhere}
+.cards .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cards .row .pill{min-height:36px;font-size:15px;padding:0 16px}
+button.pill{border:0;font:inherit;cursor:pointer}
+@media(max-width:820px){.cards{grid-template-columns:minmax(0,1fr)}}
+.contact .memo{width:180px;margin:0 auto 24px;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+
+footer{background:var(--alt);color:var(--mute);font-size:12px;line-height:1.33;padding-block:24px 40px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px}
+footer a{color:var(--ink);opacity:.8}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:#f5f5f7}
+dialog::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(8px)}
+.lb{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:16px}
+.lb header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.lb figure{margin:0;display:grid;place-items:center;min-height:0;padding:12px 0}
+.lb figure img{max-height:100%;max-width:100%;object-fit:contain;border-radius:18px}
+.lb .nav{display:flex;justify-content:center;gap:12px}
+.rb{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.rb:hover{background:rgba(255,255,255,.28)}
+
+/* scroll transitions, after apple.com/id/iphone-duo: staggered fade-in (0.9s opacity, 30px rise over 0.7s, 0.15s apart),
+   a scroll-linked opening section and browser frames that scale up into place */
+html.anim :is(.hero .wrap>*,.stage,.head>*,.about>*,.bento>.card,.proj>.txt>*,.duo .txt>*,.phones>.ph,.web>.br,.webhead>div,.cards>.card,.contact .memo){opacity:0;translate:0 30px}
+html.anim .in{opacity:1!important;translate:none!important;transition:opacity .9s cubic-bezier(.33,1,.68,1) var(--d,0s),translate .7s cubic-bezier(.33,1,.68,1) var(--d,0s)}
+html.anim .stage.in{transition-duration:1.4s,1.2s}
+html.anim .web>.br:first-child{scale:calc(.86 + var(--q,1)*.14);transform-origin:center top}
+html.anim .bars .t b{scale:0 1;transform-origin:left;transition:scale 1.2s cubic-bezier(.33,1,.68,1)}
+html.anim .c1.in .bars .t b{scale:1 1}
+.bars li:nth-child(2) b{transition-delay:.1s}.bars li:nth-child(3) b{transition-delay:.2s}.bars li:nth-child(4) b{transition-delay:.3s}.bars li:nth-child(5) b{transition-delay:.4s}.bars li:nth-child(6) b{transition-delay:.5s}
+dialog[open]{animation:lbin .35s cubic-bezier(.33,1,.68,1)}
+dialog[open]::backdrop{animation:fade .35s ease}
+@keyframes lbin{from{opacity:0;scale:.96}}
+@keyframes fade{from{opacity:0}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open],dialog[open]::backdrop{animation:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me" href="#top">Awen Hariwijaya</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#mobile">Mobile</a>
+      <a href="#web">Web</a>
+    </div>
+    <a class="pill sm" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Awen Hariwijaya</h1>
+    <p class="sub">Front-end app developer for web and mobile.</p>
+    <div class="cta">
+      <a class="pill" href="#mobile">View projects</a>
+      <a class="more" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="ph p1"><img src="img/mtwin-1.webp" width="591" height="1280" alt=""></div>
+    <div class="ph p3"><img src="img/jus-1.webp" width="591" height="1280" alt=""></div>
+    <div class="ph p2"><img src="img/baiko-1.webp" width="591" height="1280" alt=""></div>
+    <img class="memo" src="img/memoji-wave.webp" width="344" height="352" alt="">
+  </div>
+</header>
+
+<div class="gap">
+
+<section class="tile wh" id="about">
+  <div class="wrap about">
+    <img src="img/memoji-thanks.webp" width="343" height="416" alt="Awen's Memoji with hands pressed together in thanks">
+    <div>
+      <p class="big">Front-end developer with more than three years of experience building cross-platform, production-ready applications for Android, iOS and the web. <span>I handle the full delivery cycle, from implementation through release and ongoing maintenance on Google Play and the App Store.</span></p>
+      <div class="facts">
+        <a href="mailto:hariwijayaawen@gmail.com">hariwijayaawen@gmail.com</a>
+        <a href="https://linkedin.com/in/awenwijaya" target="_blank" rel="noopener">linkedin.com/in/awenwijaya</a>
+        <span>(+62) 812 27000362</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tile" id="toolkit">
+  <div class="wrap">
+    <div class="head">
+      <h2>Toolkit</h2>
+      <p>Flutter for mobile. Next.js for the web.</p>
+    </div>
+    <div class="bento">
+      <div class="card c1">
+        <h3>Technologies across seven projects</h3>
+        <p class="k">Number of featured projects that use each technology.</p>
+        <ul class="bars">
+          <li><span>Flutter</span><span class="t"><b style="width:71.4%"></b></span><span class="n">5</span></li>
+          <li><span>GetX state management</span><span class="t"><b style="width:57.1%"></b></span><span class="n">4</span></li>
+          <li><span>GetX architecture</span><span class="t"><b style="width:42.9%"></b></span><span class="n">3</span></li>
+          <li><span>JavaScript &amp; TypeScript</span><span class="t"><b style="width:28.6%"></b></span><span class="n">2</span></li>
+          <li><span>Next.js</span><span class="t"><b style="width:28.6%"></b></span><span class="n">2</span></li>
+          <li><span>Clean Architecture</span><span class="t"><b style="width:14.3%"></b></span><span class="n">1</span></li>
+        </ul>
+      </div>
+      <div class="card c2">
+        <h3>End-to-end delivery</h3>
+        <ol class="steps">
+          <li><i>1</i>Develop</li>
+          <li><i>2</i>Deploy</li>
+          <li><i>3</i>Maintain</li>
+        </ol>
+        <p class="k" style="margin-top:16px">Releases managed on Google Play and the App Store.</p>
+      </div>
+      <div class="card c3">
+        <h3>Cross-platform</h3>
+        <div class="plat"><span>Android</span><span>iOS</span><span>Web</span></div>
+        <p class="k" style="margin-top:16px">Including multi-tenant and multilingual applications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tile wh intro" id="mobile">
+  <div class="wrap head">
+    <h2>Mobile apps</h2>
+    <p>Five Flutter applications spanning workplace productivity, commerce and community services.</p>
+  </div>
+</section>
+
+<section class="tile" style="--acc:#1a73c9">
+  <div class="wrap proj">
+    <div class="txt">
+      <img class="ic" src="img/icon-mtwin.webp" width="64" height="64" alt="m-TWIN app icon">
+      <p class="eb">Productivity</p>
+      <h3>m-TWIN</h3>
+      <p><b>A workplace productivity app that streamlines internal business processes,</b> including deliveries, attendance and leave management.</p>
+      <p>Users can sign in with multiple accounts across one or more tenants, with features configured per tenant. The app is fully multilingual.</p>
+      <dl class="spec">
+        <dt>Built with</dt><dd>Flutter · GetX state management · Clean Architecture</dd>
+        <dt>Available on</dt><dd>Google Play · App Store</dd>
+      </dl>
+    </div>
+    <div class="phones" data-g="m-TWIN">
+      <div class="ph"><button class="shot"><img src="img/mtwin-1.webp" width="591" height="1280" alt="m-TWIN home screen with employee, attendance, leave and approval shortcuts" loading="lazy"></button></div>
+      <div class="ph"><button class="shot"><img src="img/mtwin-2.webp" width="591" height="1280" alt="m-TWIN attendance screen with clock in and recent attendance" loading="lazy"></button></div>
+      <div class="ph"><button class="shot"><img src="img/mtwin-3.webp" width="591" height="1280" alt="m-TWIN approval request list with approve and reject buttons" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="tile dk" style="--acc:#ff3b5c">
+  <div class="wrap proj flip">
+    <div class="txt">
+      <img class="ic" src="img/icon-baiko.webp" width="64" height="64" alt="BAIKO app icon">
+      <p class="eb">E-commerce</p>
+      <h3>BAIKO</h3>
+      <p><b>An e-commerce app designed around customer convenience.</b></p>
+      <p>Its distinctive Shopping List feature lets customers save products and check them out whenever they are ready. The app is fully multilingual.</p>
+      <dl class="spec">
+        <dt>Built with</dt><dd>Flutter · GetX state management · GetX architecture</dd>
+        <dt>Available on</dt><dd>Google Play · App Store</dd>
+      </dl>
+    </div>
+    <div class="phones" data-g="BAIKO">
+      <div class="ph"><button class="shot"><img src="img/baiko-1.webp" width="591" height="1280" alt="BAIKO home screen with promotions and product cards" loading="lazy"></button></div>
+      <div class="ph"><button class="shot"><img src="img/baiko-2.webp" width="591" height="1280" alt="BAIKO product detail page with Buy Now button" loading="lazy"></button></div>
+      <div class="ph"><button class="shot"><img src="img/baiko-3.webp" width="591" height="1280" alt="BAIKO cart with recommended products and checkout" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+
+<div class="duo">
+  <section class="tile" style="--acc:#2b2a7a;--acc-dk:#8e8cf0">
+    <div class="txt">
+      <img class="ic" src="img/icon-infoproduk.webp" width="64" height="64" alt="InfoProduk.id app icon">
+      <p class="eb">Shopping</p>
+      <h3>InfoProduk.id</h3>
+      <p><b>Look up a product's details instantly by scanning its barcode.</b> Barcodes can also be entered manually or read from an image saved on the device.</p>
+      <dl class="spec">
+        <dt>Built with</dt><dd>Flutter · GetX state management · GetX architecture</dd>
+        <dt>Available on</dt><dd>Google Play</dd>
+      </dl>
+    </div>
+    <div class="phones" data-g="InfoProduk.id">
+      <div class="ph"><button class="shot"><img src="img/infoproduk-1.webp" width="591" height="1280" alt="InfoProduk.id start screen with Scan Barcode button" loading="lazy"></button></div>
+      <div class="ph"><button class="shot"><img src="img/infoproduk-2.webp" width="591" height="1280" alt="InfoProduk.id barcode scanner with image and manual input options" loading="lazy"></button></div>
+      <div class="ph"><button class="shot"><img src="img/infoproduk-3.webp" width="591" height="1280" alt="InfoProduk.id product detail with brand, category and SKU" loading="lazy"></button></div>
+    </div>
+  </section>
+  <section class="tile" style="--acc:#0b5cad;--acc-dk:#4aa3ff">
+    <div class="txt">
+      <p class="eb" style="margin-top:84px">Productivity</p>
+      <h3>SiRada</h3>
+      <p><b>Desa Adat Letter System.</b> Enables the local Desa Adat (customary village) administration to distribute official letters and announcements to residents, who can also use the app to follow announcements and event schedules.</p>
+      <dl class="spec">
+        <dt>Built with</dt><dd>Flutter</dd>
+      </dl>
+    </div>
+    <div class="phones" data-g="SiRada">
+      <div class="ph"><button class="shot"><img src="img/sirada-1.webp" width="591" height="1051" alt="SiRada home screen with user and letter management" loading="lazy"></button></div>
+      <div class="ph"><button class="shot"><img src="img/sirada-2.webp" width="591" height="1051" alt="SiRada letter view from Desa Adat Sesetan" loading="lazy"></button></div>
+      <div class="ph"><button class="shot"><img src="img/sirada-3.webp" width="591" height="1051" alt="SiRada event calendar by month" loading="lazy"></button></div>
+    </div>
+  </section>
+</div>
+
+<section class="tile dk" style="--acc:#5fd3a8">
+  <div class="wrap proj">
+    <div class="txt">
+      <p class="eb">Shopping</p>
+      <h3>Jus Masa Lalu</h3>
+      <p><b>Customers order juices and other menu items for delivery or in-store pickup,</b> skipping the queue at the Jus Masa Lalu stand.</p>
+      <p>A loyalty program awards points based on purchase history, redeemable for products, and customers can apply vouchers at checkout.</p>
+      <dl class="spec">
+        <dt>Built with</dt><dd>Flutter · GetX state management · GetX architecture</dd>
+      </dl>
+    </div>
+    <div class="phones" data-g="Jus Masa Lalu">
+      <div class="ph"><button class="shot"><img src="img/jus-1.webp" width="591" height="1280" alt="Jus Masa Lalu home with points balance and pickup or delivery" loading="lazy"></button></div>
+      <div class="ph"><button class="shot"><img src="img/jus-2.webp" width="591" height="1280" alt="Jus Masa Lalu pickup menu with recommended juices" loading="lazy"></button></div>
+      <div class="ph"><button class="shot"><img src="img/jus-3.webp" width="591" height="1280" alt="Jus Masa Lalu order status and order details" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="tile wh intro" id="web">
+  <div class="wrap">
+    <div class="head">
+      <h2>Websites</h2>
+      <p>Two web projects built with Next.js in JavaScript and TypeScript.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tile" style="--acc:#c2477f;--acc-dk:#ff8cc0">
+  <div class="wrap">
+    <div class="webhead txt">
+      <div>
+        <p class="eb">Shopping</p>
+        <h3>Storefront Web</h3>
+      </div>
+      <div>
+        <p style="margin-top:0"><b>A dynamic, multi-tenant storefront platform built on clean, maintainable code.</b> Rather than starting a new project for every client, a single codebase powers every store, each with its own branding, theme and configuration. This significantly shortens deployment time and centralizes system maintenance.</p>
+        <dl class="spec">
+          <dt>Built with</dt><dd>JavaScript &amp; TypeScript · Next.js</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="web" data-g="Storefront Web">
+      <div class="br"><div class="bar"><i></i><i></i><i></i><span>Storefront · Home</span></div><button class="shot"><img src="img/storefront-1.webp" width="1000" height="496" alt="Storefront home page with flash deals countdown and product cards" loading="lazy"></button></div>
+      <div class="br"><div class="bar"><i></i><i></i><i></i><span>Checkout</span></div><button class="shot"><img src="img/storefront-2.webp" width="1000" height="496" alt="Storefront checkout with delivery location map and voucher" loading="lazy"></button></div>
+      <div class="br"><div class="bar"><i></i><i></i><i></i><span>Blog</span></div><button class="shot"><img src="img/storefront-3.webp" width="1000" height="496" alt="Storefront blog page" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="tile dk" style="--acc:#e8a7b4">
+  <div class="wrap">
+    <div class="webhead txt">
+      <div>
+        <p class="eb">Company profile</p>
+        <h3>Kalani Blooms</h3>
+      </div>
+      <div>
+        <p style="margin-top:0"><b>A company profile website for Kalani Blooms, a gift and flower gallery in Bali.</b> Visitors can explore its services and collections, from fresh and artificial bouquets to flower boxes and standing arrangements, and place an order.</p>
+        <dl class="spec">
+          <dt>Built with</dt><dd>JavaScript &amp; TypeScript · Next.js</dd>
+        </dl>
+        <a class="go more" href="https://kalaniblooms.com" target="_blank" rel="noopener">Visit kalaniblooms.com</a>
+      </div>
+    </div>
+    <div class="web" data-g="Kalani Blooms">
+      <div class="br"><div class="bar"><i></i><i></i><i></i><span>kalaniblooms.com</span></div><button class="shot"><img src="img/kalani-1.webp" width="1145" height="581" alt="Kalani Blooms home page, Every Flower Matters" loading="lazy"></button></div>
+      <div class="br"><div class="bar"><i></i><i></i><i></i><span>Services</span></div><button class="shot"><img src="img/kalani-2.webp" width="1144" height="580" alt="Kalani Blooms services section with bouquet types" loading="lazy"></button></div>
+      <div class="br"><div class="bar"><i></i><i></i><i></i><span>Order</span></div><button class="shot"><img src="img/kalani-3.webp" width="1144" height="580" alt="Kalani Blooms order section" loading="lazy"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="tile wh contact" id="contact">
+  <div class="wrap">
+    <img class="memo" src="img/memoji-wave.webp" width="344" height="352" alt="Awen's Memoji waving">
+    <div class="head">
+      <h2>Get in touch</h2>
+      <p>Open to front-end development opportunities across web and mobile.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <span class="lbl">Email</span>
+        <span class="val" id="em">hariwijayaawen@gmail.com</span>
+        <div class="row"><a class="pill" href="mailto:hariwijayaawen@gmail.com">Send email</a><button class="pill ghost" data-copy="em">Copy</button></div>
+      </div>
+      <div class="card">
+        <span class="lbl">LinkedIn</span>
+        <span class="val">linkedin.com/in/awenwijaya</span>
+        <div class="row"><a class="pill" href="https://linkedin.com/in/awenwijaya" target="_blank" rel="noopener">View profile</a></div>
+      </div>
+      <div class="card">
+        <span class="lbl">Phone</span>
+        <span class="val" id="tel">(+62) 812 27000362</span>
+        <div class="row"><a class="pill" href="tel:+6281227000362">Call</a><button class="pill ghost" data-copy="tel">Copy</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Copyright © 2026 Awen Hariwijaya. All rights reserved.</span>
+    <span><a href="#about">About</a> · <a href="#mobile">Mobile</a> · <a href="#web">Web</a> · <a href="#contact">Contact</a></span>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Screenshot viewer">
+  <div class="lb">
+    <header><span id="lbt"></span><button class="rb" id="lbx" aria-label="Close">×</button></header>
+    <figure><img id="lbi" alt=""></figure>
+    <div class="nav"><button class="rb" id="lbp" aria-label="Previous screenshot">‹</button><button class="rb" id="lbn" aria-label="Next screenshot">›</button></div>
+  </div>
+</dialog>
+
+<script>
+{
+  const lb = document.getElementById('lb'), img = document.getElementById('lbi'), cap = document.getElementById('lbt');
+  let set = [], i = 0;
+  const show = () => {
+    const s = set[i];
+    img.src = s.src; img.alt = s.alt;
+    cap.textContent = s.closest('[data-g]').dataset.g + ' · ' + (i + 1) + ' of ' + set.length;
+  };
+  const step = d => { i = (i + d + set.length) % set.length; show(); };
+  document.querySelectorAll('button.shot').forEach(b => b.addEventListener('click', () => {
+    const g = b.closest('[data-g]');
+    set = [...g.querySelectorAll('button.shot img')];
+    i = set.indexOf(b.querySelector('img'));
+    show();
+    if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+  }));
+  document.getElementById('lbx').addEventListener('click', () => lb.close());
+  document.getElementById('lbp').addEventListener('click', () => step(-1));
+  document.getElementById('lbn').addEventListener('click', () => step(1));
+  lb.addEventListener('click', e => { if (e.target.tagName === 'FIGURE' || e.target.classList.contains('lb')) lb.close(); });
+  lb.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  // scroll transitions
+  if (document.documentElement.classList.contains('anim')) {
+    const sel = '.hero .wrap>*,.stage,.head>*,.about>*,.bento>.card,.proj>.txt>*,.duo .txt>*,.phones>.ph,.web>.br,.webhead>div,.cards>.card,.contact .memo';
+    const items = [...document.querySelectorAll(sel)];
+    const groups = new Map();
+    items.forEach(el => {
+      const p = el.parentElement, i = groups.get(p) || 0;
+      groups.set(p, i + 1);
+      el.style.setProperty('--d', Math.min(i, 5) * 0.15 + 's');
+    });
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+    items.forEach(el => io.observe(el));
+
+    const hero = document.querySelector('.hero');
+    const frames = [...document.querySelectorAll('.web>.br:first-child')];
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const vh = innerHeight;
+      const hr = hero.getBoundingClientRect();
+      if (hr.bottom > 0) hero.style.setProperty('--p', Math.min(1, Math.max(0, -hr.top / hr.height)).toFixed(3));
+      frames.forEach(f => {
+        const r = f.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) f.style.setProperty('--q', Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75))).toFixed(3));
+      });
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const t = document.getElementById(b.dataset.copy).textContent;
+    try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+  }));
+}
+</script>
+</body>
+</html>
